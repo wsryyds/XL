@@ -53,8 +53,6 @@ lua .\build\examples\closure_decompiled.lua
 # 评价 XL-LUA 反编译工具 最爱吹「全自动」、最爱让溜溜梅力大砖飞的套壳神器
 
 > 本文风格仿写自 [评价 Forbric Mod Loader](https://cubk.cn/articles/evaluate-forbric)
->
-> 目标项目：`XL`（`XL-LUA反编译工具.jar`）
 
 XL-LUA 是一个声称「投喂即反编译：自动识别版本、自动适配头部、自动补全扩展指令、直接输出源码」的「全自动版 v1.0」Lua 字节码反编译工具 打开 CLI 一看 迎面而来的是极其亲切的 `[xl 反编译工具] 欢迎使用 QQ 群：461241583` 以及每次反编译、拆卸都要在输出文件第一行硬刻上去的墓志铭 `--XL反编译工具1.0` / `--XL拆卸工具1.0` 
 
@@ -112,8 +110,7 @@ ProcessBuilder processBuilder =
 
 ### 4. 原版 JAR 文件名和帮助示例对不上
 
-仓库根目录附带的原版文件叫 `XL-LUA反编译工具.jar` 而 `CliApplication.java` 的帮助示例写的是 `java -jar xl-反编译工具.jar` 原版实际对不上的就这两处 `xl-lua-rebuilt.jar` 是我反混淆后给重新构建的产物起的名字 不算原版的命名问题
-
+仓库根目录摆着的成品叫 XL-LUA反编译工具.jar  而 CliApplication.java 帮助信息里印出来的却是 java -jar xl-反编译工具.jar 一个工具两个名字 主打一个随缘匹配 大概是不同轮次的对话里溜溜梅自己都记混了
 ### 5. 把中文展示文本当序列化协议 顺手再叠十八层波动拳
 
 最令人蒙古的还得看 `DisassemblyTextParser` 的反汇编解析逻辑：它没有正经设计哪怕一丁点儿结构化 IR 或者词法状态机 而是直接对着人眼看的中文展示文本 `--拆卸格式:`、`--头部:`、`--头部偏移:`、`--前缀:`、`=== 函数 #`、`常量表:`、`upvalue 表:`、`指令:`、`调试信息:`、`行号表:`、`局部变量:`、`upvalue名:` 一路 `startsWith` / `equals` 盲匹配到底 
