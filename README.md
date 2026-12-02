@@ -110,7 +110,11 @@ ProcessBuilder processBuilder =
 
 ### 4. 原版 JAR 文件名和帮助示例对不上
 
-仓库根目录摆着的成品叫 XL-LUA反编译工具.jar  而 CliApplication.java 帮助信息里印出来的却是 java -jar xl-反编译工具.jar 一个工具两个名字 主打一个随缘匹配 大概是不同轮次的对话里溜溜梅自己都记混了
+仓库根目录摆着的成品叫 `XL-LUA反编译工具.jar` 而 `CliApplication.java` 帮助信息里印出来的却是 `java -jar xl-反编译工具.jar` 一个工具两个名字 主打一个随缘匹配 大概是不同轮次的对话里溜溜梅自己都记混了
+
+![原版 JAR 文件名截图](assets/original-jar-filename.png)
+
+> 免得有人说这名字是我自己改的 截图里的 `XL-LUA反编译工具.jar` 是 XL 自己在群里发的 文件名就是群里的原名
 ### 5. 把中文展示文本当序列化协议 顺手再叠十八层波动拳
 
 最令人蒙古的还得看 `DisassemblyTextParser` 的反汇编解析逻辑：它没有正经设计哪怕一丁点儿结构化 IR 或者词法状态机 而是直接对着人眼看的中文展示文本 `--拆卸格式:`、`--头部:`、`--头部偏移:`、`--前缀:`、`=== 函数 #`、`常量表:`、`upvalue 表:`、`指令:`、`调试信息:`、`行号表:`、`局部变量:`、`upvalue名:` 一路 `startsWith` / `equals` 盲匹配到底 
