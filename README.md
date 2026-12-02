@@ -257,7 +257,7 @@ java -jar build/libs/xl-lua-rebuilt.jar input.luac
 # 拆卸为指令级文本
 java -jar build/libs/xl-lua-rebuilt.jar --disassemble input.luac
 
-# 反汇编组装（仅限 Lua 5.2 / GGLua 0x52）
+# 反汇编组装（仅限 Lua 5.2 / GGLua ）
 java -jar build/libs/xl-lua-rebuilt.jar --rebuild input_disasm.txt -o out.luac
 
 # 字节码 JSON 补丁
