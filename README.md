@@ -110,9 +110,9 @@ ProcessBuilder processBuilder =
 
 为了做到「单 jar 走天下」 整个项目不引任何第三方库 于是为了解析 `--patch-spec spec.json` 溜溜梅直接在 `xl/patch/` 里手搓了一个 `JsonReader` 经典的 AI 写代码美学：能引入成熟库解决的问题 偏要烧点 token 现场发明一个轮子 
 
-### 4. 连自己的名字都没统一
+### 4. 原版 JAR 文件名和帮助示例对不上
 
-仓库根目录摆着的成品叫 `XL-LUA反编译工具.jar` 构建脚本打出来的叫 `xl-lua-rebuilt.jar` 而 `CliApplication.java` 帮助信息里印出来的却是 `java -jar xl-反编译工具.jar` 一个工具三个名字 主打一个随缘匹配 大概是不同轮次的对话里溜溜梅自己都记混了 
+仓库根目录附带的原版文件叫 `XL-LUA反编译工具.jar` 而 `CliApplication.java` 的帮助示例写的是 `java -jar xl-反编译工具.jar` 原版实际对不上的就这两处 `xl-lua-rebuilt.jar` 是我反混淆后给重新构建的产物起的名字 不算原版的命名问题
 
 ### 5. 把中文展示文本当序列化协议 顺手再叠十八层波动拳
 
